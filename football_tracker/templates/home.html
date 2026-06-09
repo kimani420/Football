@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Home | FootTrack{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-badge">2025/26 Season</div>
+  <h1 class="hero-title">Track the<br><span class="accent">Beautiful Game</span></h1>
+  <p class="hero-sub">Stats, profiles, and highlights for the world's best players. All in one place.</p>
+  <a href="{% url 'player_list' %}" class="btn-primary">View All Players →</a>
+</section>
+
+<section class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">{{ total_players }}</span>
+    <span class="stat-label">Players</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">{{ total_goals }}</span>
+    <span class="stat-label">Total Goals</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5</span>
+    <span class="stat-label">Leagues</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">{{ top_scorer.name }}</span>
+    <span class="stat-label">Top Scorer</span>
+  </div>
+</section>
+
+<section class="featured">
+  <h2 class="section-heading">Top Clubs</h2>
+  <div class="card-grid">
+    {% for team in teams %}
+    <div class="player-card">
+      <div class="card-emoji">{{ team.emoji }}</div>
+      <div class="card-info">
+        <h3>{{ team.name }}</h3>
+        <p class="card-club">{{ team.country }}</p>
+        <div class="card-stat"> {{ team.titles }} league titles</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="featured">
+  <h2 class="section-heading">Featured Players</h2>
+  <div class="card-grid">
+    {% for player in featured %}
+    <a href="{% url 'player_detail' player.id %}" class="player-card">
+      <div class="card-emoji">{{ player.emoji }}</div>
+      <div class="card-info">
+        <h3>{{ player.name }}</h3>
+        <p class="card-club">{{ player.club }} &bull; {{ player.position }}</p>
+        <div class="card-stat"> {{ player.goals }} goals this season</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

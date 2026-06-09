@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ player.name }} | FootTrack{% endblock %}
+
+{% block content %}
+<a href="{% url 'player_list' %}" class="back-link">← Back to Players</a>
+
+<div class="detail-hero">
+  <div class="detail-emoji">{{ player.emoji }}</div>
+  <div class="detail-header">
+    <p class="detail-nationality">{{ player.nationality }} &bull; {{ player.position }}</p>
+    <h1 class="detail-name">{{ player.name }}</h1>
+    <p class="detail-club">{{ player.club }}</p>
+    <span class="overall-rating">{{ player.rating }} <small>Overall</small></span>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <div class="stats-card">
+    <h2>Season Stats</h2>
+    <div class="stat-row">
+      <span class="stat-key">Goals</span>
+      <span class="stat-val accent">{{ player.goals }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Assists</span>
+      <span class="stat-val">{{ player.assists }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Appearances</span>
+      <span class="stat-val">{{ player.appearances }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Minutes Played</span>
+      <span class="stat-val">{{ player.minutes }}'</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Goals per Game</span>
+      <span class="stat-val">{{ player.goals_per_game }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Pass Accuracy</span>
+      <span class="stat-val">{{ player.pass_accuracy }}%</span>
+    </div>
+  </div>
+
+  <div class="bio-card">
+    <h2>Profile</h2>
+    <div class="stat-row">
+      <span class="stat-key">Age</span>
+      <span class="stat-val">{{ player.age }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Nationality</span>
+      <span class="stat-val">{{ player.nationality }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Club</span>
+      <span class="stat-val">{{ player.club }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">League</span>
+      <span class="stat-val">{{ player.league }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Preferred Foot</span>
+      <span class="stat-val">{{ player.foot }}</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-key">Jersey No.</span>
+      <span class="stat-val">{{ player.jersey }}</span>
+    </div>
+    <p class="player-bio">{{ player.bio }}</p>
+  </div>
+
+  <div class="attributes-card">
+    <h2>Attributes</h2>
+    {% for attr in player.attributes %}
+    <div class="attr-row">
+      <span class="attr-name">{{ attr.name }}</span>
+      <div class="attr-bar-wrap">
+        <div class="attr-bar" style="width: {{ attr.value }}%">
+          <span class="attr-bar-value">{{ attr.value }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="{% url 'player_list' %}" class="btn-primary">← All Players</a>
+  <a href="{% url 'home' %}" class="btn-secondary">Home</a>
+</div>
+{% endblock %}

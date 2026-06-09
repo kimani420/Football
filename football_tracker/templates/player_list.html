@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Players | FootTrack{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>All Players <span class="accent">{{ players|length }}</span></h1>
+  <p>Click any player to see their full stats profile.</p>
+</div>
+
+<div class="list-filters">
+  <span class="filter-label">Position:</span>
+  <a href="{% url 'player_list' %}" class="filter-chip active">All</a>
+  <span class="filter-chip">Forward</span>
+  <span class="filter-chip">Midfielder</span>
+  <span class="filter-chip">Defender</span>
+  <span class="filter-chip">Goalkeeper</span>
+</div>
+
+<table class="player-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Player</th>
+      <th>Club</th>
+      <th>Position</th>
+      <th>Goals</th>
+      <th>Assists</th>
+      <th>Rating</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for player in players %}
+    <tr class="player-row">
+      <td class="rank">{{ forloop.counter }}</td>
+      <td class="player-name-cell">
+        <span class="table-emoji">{{ player.emoji }}</span>
+        <strong>{{ player.name }}</strong>
+        <span class="nationality">{{ player.nationality }}</span>
+      </td>
+      <td>{{ player.club }}</td>
+      <td><span class="pos-badge pos-{{ player.position|lower }}">{{ player.position }}</span></td>
+      <td class="stat-cell">{{ player.goals }}</td>
+      <td class="stat-cell">{{ player.assists }}</td>
+      <td class="stat-cell">
+        <span class="rating {% if player.rating >= 9.0 %}rating-elite{% elif player.rating >= 8.0 %}rating-high{% else %}rating-mid{% endif %}">
+          {{ player.rating }}
+        </span>
+      </td>
+      <td><a href="{% url 'player_detail' player.id %}" class="view-btn">View →</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
